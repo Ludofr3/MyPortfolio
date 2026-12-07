@@ -17,10 +17,10 @@ const getSectionFromHash = () => {
   return navLinks.some(({ href }) => href === hash) ? hash : '#Home';
 };
 
-const AppLayout = ({ setCurrentSection, children }) => (
+const AppLayout = ({ setCurrentSection, currentSection, children }) => (
   <main className="min-h-dvh">
     <Navbar setCurrentSection={setCurrentSection} />
-    <div className="max-w-7xl mx-auto pb-20">
+    <div className={`max-w-7xl mx-auto ${currentSection === '#Contact' ? '' : 'pb-20'}`}>
       {children}
     </div>
     <Footer />
@@ -29,6 +29,7 @@ const AppLayout = ({ setCurrentSection, children }) => (
 
 AppLayout.propTypes = {
   setCurrentSection: PropTypes.func.isRequired,
+  currentSection: PropTypes.string.isRequired,
   children: PropTypes.node,
 };
 
@@ -75,7 +76,7 @@ const App = () => {
   }, [currentSection]);
 
   return (
-    <AppLayout setCurrentSection={navigateToSection} >
+    <AppLayout setCurrentSection={navigateToSection} currentSection={currentSection}>
       <Suspense fallback={<div className="c-space mt-24 text-white-600" role="status">Loading section…</div>}>
         {currentSection === '#Home' && <Hero setCurrentSection={navigateToSection} isSmall={isSmall} isMobile={isMobile} isTablet={isTablet} />}
         {currentSection === '#About' && <About setCurrentSection={navigateToSection} />}
