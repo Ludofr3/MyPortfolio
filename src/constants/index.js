@@ -44,9 +44,9 @@ export const navLinks = [
 
 export const myProjects = [
     {
-        title: 'BOT - BlOcking Toolkit',
+        title: 'BOT - Blocking Toolkit',
         desc: 'BOT is a Python research sandbox for developing and testing interactive quad and hex mesh blocking algorithms, with a focus on programmatic and potentially AI-driven workflows.',
-        subdesc: 'BOT is an open source project created to help the prototyping of CEA doctoral students during their theses directly or indirectly linked to curved meshes.',
+        subdesc: 'BOT is an open-source project that helps CEA doctoral students prototype algorithms for research involving curved meshes.',
         href: 'https://github.com/LIHPC-Computational-Geometry/bot',
         logo: `${baseUrl}assets/projects/LIHPC.png`,
         logoStyle: {
@@ -66,7 +66,7 @@ export const myProjects = [
     {
         title: 'FerriSpline',
         desc: 'High-performance library for creating, evaluating, and manipulating NURBS and Bézier curves. A pure Rust computational core (core_rust) provides memory-safe geometry algorithms; a Python extension (ferrispline) exposes them through PyO3 and Maturin.',
-        subdesc: 'FerriSpline is an open source project, use in the BOT project. It is possible to use it into another project than BOT.',
+        subdesc: 'FerriSpline is an open-source project used by BOT. It can also be integrated into other projects.',
         href: 'https://github.com/LIHPC-Computational-Geometry/ferrispline',
         logo: `${baseUrl}assets/projects/LIHPC.png`,
         logoStyle: {
@@ -108,9 +108,9 @@ export const myProjects = [
     },
     {
         title: 'Wormhole',
-        desc: 'Wormhole is a data decentralisation solution. It aims to create one single virtual stockage space between many computers. You can think if it as the Kubernetes of storage space.',
+        desc: 'Wormhole is a data decentralization solution that aims to create a single virtual storage space across multiple computers. Think of it as Kubernetes for storage.',
         subdesc:
-            'Inspired by great declarative software of modern times like docker, we are aming to provide users with a very flexible solution, allowing all kinds of usages while staying declarative, simple and shareable.',
+            'Inspired by modern declarative tools such as Docker, Wormhole aims to provide a flexible solution for a wide range of use cases while remaining declarative, simple, and shareable.',
         href: 'https://github.com/Agartha-Software/Wormhole',
         // texture: '/textures/project/project2.mp4',
         logo: `${baseUrl}assets/projects/wormhole.png`,

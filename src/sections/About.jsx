@@ -1,27 +1,31 @@
-import Globe from "react-globe.gl"
-import { useState } from "react"
+import { lazy, Suspense, useState } from "react"
 import Button from "../components/Button"
 import { baseUrl } from '../config';
 import PropTypes from 'prop-types';
 
+const Globe = lazy(() => import('react-globe.gl'));
+
 const About = ({ setCurrentSection }) => {
-  const [hasCopied, setHasCopied] = useState(false);
-  const handleCopy = () => {
-    navigator.clipboard.writeText('ludovicdechavagnac@gmail.com');
-    setHasCopied(true);
-    setTimeout(() => {
-      setHasCopied(false);
-    }, 2000)
+  const [copyStatus, setCopyStatus] = useState('');
+  const email = 'ludovicdechavagnac@gmail.com';
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopyStatus('Email address copied.');
+    } catch (error) {
+      console.error('Unable to copy the email address:', error);
+      setCopyStatus('Copy failed. Please select and copy the email address.');
+    }
   }
   return (
-    <section className="c-space mt-20 mb-5" id="about">
+    <section className="c-space mt-20 mb-5" id="About">
       <div className="grid xl:grid-cols-3 xl:grid-rows-3 md:grid-cols-2 grid-cols-1 gap-5 h-full">
         <div className="col-span-1 xl:row-span-3">
 
           <div className="grid-container">
             <img src={`${baseUrl}assets/about/profile.png`} alt="profile" className="w-full sm:h-[205px] h-fit object-contain" />
             <div>
-              <p className="grid-headtext">Hi, I&apos;m Ludovic</p>
+              <h1 tabIndex={-1} className="grid-headtext">Hi, I&apos;m Ludovic</h1>
               <p className="grid-subtext">Software Engineer based in France, recently graduated and passionate about building clean, scalable solutions to complex problems. Through rigorous academic training and hands-on project experience, I have built a versatile technical stack across various languages and frameworks. Adaptable and proactive, I thrive both in collaborative teams and autonomously, and I am currently seeking new full-time opportunities.</p>
             </div>
           </div>
@@ -33,16 +37,16 @@ const About = ({ setCurrentSection }) => {
               <p className="grid-headtext">My Technical Arsenal</p>
               <ul className="grid-subtext">
                 <li>
-                  <strong>Versioning :</strong> GitHub, GitLab, Bitbucket
+                  <strong>Version control:</strong> GitHub, GitLab, Bitbucket
                 </li>
                 <li>
-                  <strong>Langages :</strong> C, C++, Rust, Python, Bash, Assembleur, Haskell, Typst
+                  <strong>Languages:</strong> C, C++, Rust, Python, Bash, Assembly, Haskell, Typst
                 </li>
                 <li>
-                  <strong>Web & Mobile :</strong> PHP, CSS, SCSS, HTML, SQL, React Native, Three.js, Angular, Typescript, Prisma, Nuxtjs, GraphQL
+                  <strong>Web &amp; Mobile:</strong> PHP, CSS, SCSS, HTML, SQL, React Native, Three.js, Angular, TypeScript, Prisma, Nuxt.js, GraphQL
                 </li>
                 <li>
-                  <strong>Systèmes & DevOps :</strong> Linux, Docker, Kubernetes, Jenkins, Ansible
+                  <strong>Systems &amp; DevOps:</strong> Linux, Docker, Kubernetes, Jenkins, Ansible
                 </li>
               </ul>
             </div>
@@ -51,25 +55,27 @@ const About = ({ setCurrentSection }) => {
         <div className="col-span-1 xl:row-span-3">
           <div className="grid-container">
             <div className="rounded-3xl w-full max-w-[240px] mx-auto aspect-square flex justify-center items-center overflow-hidden">
-              <Globe
-                height={240}
-                width={240}
-                backgroundColor="rgba(0, 0, 0, 0)"
-                backgroundImageOpacity={0.5}
-                showAtmosphere
-                showGraticules
-                animateIn={false}
-                rendererConfig={{ antialias: true, alpha: true, devicePixelRatio: 1 }}
-                globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
-                bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
-              />
+              <Suspense fallback={<span className="text-sm text-white-600" role="status">Loading globe…</span>}>
+                <Globe
+                  height={240}
+                  width={240}
+                  backgroundColor="rgba(0, 0, 0, 0)"
+                  backgroundImageOpacity={0.5}
+                  showAtmosphere
+                  showGraticules
+                  animateIn={false}
+                  rendererConfig={{ antialias: true, alpha: true, devicePixelRatio: 1 }}
+                  globeImageUrl="//unpkg.com/three-globe/example/img/earth-night.jpg"
+                  bumpImageUrl="//unpkg.com/three-globe/example/img/earth-topology.png"
+                />
+              </Suspense>
             </div>
             <div>
               <p className="grid-headtext">
-                I work remotly accross most timezones.
+                I work remotely across most time zones.
               </p>
               <p className="grid-subtext">
-                I&apos;m based in France, with remote work avaible.
+                I&apos;m based in France and available for remote work.
               </p>
               <Button name="Contact Me" isBeam containerClass="w-full mt-10" onClick={() => setCurrentSection('#Contact')} />
             </div>
@@ -87,10 +93,11 @@ const About = ({ setCurrentSection }) => {
           <div className="grid-container">
             <div className="space-y-2">
               <p className="grid-subtext text-center">Contact me</p>
-              <div className="copy-container" onClick={handleCopy}>
-                <img src={hasCopied ? `${baseUrl}assets/tools/tick.svg` : `${baseUrl}assets/tools/copy.svg`} alt="copy" />
-                <p className="lg:text-2xl md:text-xl text-white break-all">ludovicdechavagnac@gmail.com</p>
-              </div>
+              <button type="button" className="copy-container text-left text-white" onClick={handleCopy} aria-label="Copy email address">
+                <img src={copyStatus === 'Email address copied.' ? `${baseUrl}assets/tools/tick.svg` : `${baseUrl}assets/tools/copy.svg`} alt="" />
+                <span className="lg:text-2xl md:text-xl break-all">{email}</span>
+              </button>
+              <p className="text-center text-sm text-white-600" role="status" aria-live="polite">{copyStatus}</p>
             </div>
           </div>
         </div>

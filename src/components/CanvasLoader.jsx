@@ -15,6 +15,8 @@ const CanvasLoader = () => {
     >
       <span className="canvas-loader" />
       <p
+        role="status"
+        aria-live="polite"
         style={{
           fontSize: 14,
           color: "#F1F1F1",

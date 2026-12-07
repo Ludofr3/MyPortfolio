@@ -14,7 +14,7 @@ Modern portfolio showcasing my developer journey with an immersive 3D experience
 
 ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![threejs](https://img.shields.io/badge/THREE.js-black?style=flat-square&logo=three.js&logoColor=white)
-![javascript](http://img.shields.io/badge/-Javascript-fcd400?style=flat-square&logo=javascript&logoColor=black)
+![javascript](http://img.shields.io/badge/-JavaScript-fcd400?style=flat-square&logo=javascript&logoColor=black)
 ![html](http://img.shields.io/badge/-Html-e24c27?style=flat-square&logo=html5&logoColor=white)
 ![css](http://img.shields.io/badge/CSS-2a65f1?style=flat-square&logo=css3&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=flat-square&logo=tailwind-css&logoColor=white)
@@ -25,7 +25,7 @@ Modern portfolio showcasing my developer journey with an immersive 3D experience
 
 ```bash
 git clone git@github.com:Ludofr3/MyPortfolio.git
-cd portfolio
+cd MyPortfolio
 npm install
 npm run dev
 ```
@@ -38,14 +38,16 @@ npm run dev
 
 - **Home**: Interactive 3D navigation with vintage computers
 - **About**: Profile, technical skills, interactive globe
-- **Projects**: [Apollo](https://github.com/iddeko/Apollo) (Haskell) and [Wormhole](https://github.com/Agartha-Software/Wormhole) (Rust)
-- **Experience**: BPCE-IT, Kepler HR([WeCare@Work](https://www.wecareatwork.com/)), Solteo (freelance)
+- **Projects**: BOT (Python), FerriSpline (Rust/Python), [Apollo](https://github.com/iddeko/Apollo) (Haskell), and [Wormhole](https://github.com/Agartha-Software/Wormhole) (Rust)
+- **Experience**: CEA, BPCE-IT, Kepler HR ([WeCare@Work](https://www.wecareatwork.com/)), and Solteo
 - **Contact**: Functional form with terminal design
 
 ## 🎯 Featured Projects
 
-**[Apollo](https://github.com/iddeko/Apollo)** - Scripting language with simplified syntax (Haskell)  
-**[Wormhole](https://github.com/Agartha-Software/Wormhole)** - Data decentralization solution (Rust)
+- **BOT** - Python research sandbox for quad and hex mesh blocking
+- **FerriSpline** - Rust/Python library for NURBS and Bézier curves
+- **[Apollo](https://github.com/iddeko/Apollo)** - Scripting language with simplified syntax (Haskell)
+- **[Wormhole](https://github.com/Agartha-Software/Wormhole)** - Data decentralization solution (Rust)
 
 ## 📬 Contact
 

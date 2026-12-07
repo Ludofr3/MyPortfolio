@@ -1,101 +1,138 @@
-import { useLayoutEffect, useState } from 'react';
-import { Canvas, useThree } from "@react-three/fiber";
-import { Suspense } from "react";
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { calculateSizes } from "../constants";
-import { OldComputers } from "../components/OldComputers";
-import CanvasLoader from "../components/CanvasLoader";
-import CameraManager from '../components/CameraManager';
+import { navLinks } from '../constants';
 import PropTypes from 'prop-types';
-import { useGLTF } from '@react-three/drei';
-import SpotLightWithTarget from '../components/SpotLightWithTarget';
-import { baseUrl } from '../config';
+import SceneErrorBoundary from '../components/SceneErrorBoundary';
 
-const HeroScene = ({ sizes, activeSpline, setCurrentSection, isMobile, onScreenClick, onAnimatingChange }) => {
-  const { nodes, materials } = useGLTF(`${baseUrl}assets/models/OldComputers.glb`);
-  const invalidate = useThree((state) => state.invalidate);
+const HeroCanvas = lazy(() => import('./HeroCanvas.jsx'));
 
-  useLayoutEffect(() => {
-    invalidate();
-  }, [nodes, invalidate]);
+const getPrefersReducedMotion = () => (
+  typeof window.matchMedia === 'function'
+  && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+);
 
-  return (
-    <>
-      <CameraManager
-        activeSpline={activeSpline}
-        setCurrentSection={setCurrentSection}
-        nodes={nodes}
-        isMobile={isMobile}
-        onAnimatingChange={onAnimatingChange}
-      />
-      <OldComputers
-        nodes={nodes}
-        materials={materials}
-        position={sizes.deskPosition}
-        scale={sizes.deskScale}
-        onScreenClick={onScreenClick}
-        isMobile={isMobile}
-      />
-      <ambientLight intensity={0.22} />
-      <SpotLightWithTarget
-        position={[0, 10, 0]}
-        targetHeight={[0, 0, -2]}
-        distance={32}
-        angle={2.5}
-        attenuation={16}
-        anglePower={3}
-        radiusTop={0.6}
-        radiusBottom={16}
-        color="#ffffff"
-        intensity={50}
-      />
-    </>
-  );
-};
+const SceneLoading = () => (
+  <div className="absolute inset-0 flex items-center justify-center bg-black" role="status" aria-live="polite">
+    <p className="text-center text-white-600">Preparing the interactive 3D scene…</p>
+  </div>
+);
 
-HeroScene.propTypes = {
-  sizes: PropTypes.object.isRequired,
-  activeSpline: PropTypes.string,
+const SceneFallback = ({ setCurrentSection }) => (
+  <div className="absolute inset-0 flex items-center justify-center bg-black px-6 text-center" role="alert">
+    <div>
+      <h2 className="text-xl font-semibold text-white">The 3D experience is unavailable.</h2>
+      <p className="mt-3 text-white-600">You can still explore the portfolio using these links.</p>
+      <nav aria-label="Portfolio sections" className="mt-5">
+        <ul className="flex flex-wrap justify-center gap-4">
+          {navLinks.map(({ id, href, name }) => (
+            <li key={id}>
+              <a
+                href={href}
+                className="text-[#ff851b] underline underline-offset-4 focus-visible:outline"
+                onClick={(event) => {
+                  event.preventDefault();
+                  setCurrentSection(href);
+                }}>
+                {name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </div>
+);
+
+SceneFallback.propTypes = {
   setCurrentSection: PropTypes.func.isRequired,
-  isMobile: PropTypes.bool,
-  onScreenClick: PropTypes.func.isRequired,
-  onAnimatingChange: PropTypes.func.isRequired,
 };
 
 const Hero = ({ setCurrentSection, isSmall, isMobile, isTablet }) => {
   const sizes = calculateSizes(isSmall, isMobile, isTablet);
   const [activeSpline, setActiveSpline] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [canvasReady, setCanvasReady] = useState(false);
+  const [sceneUnavailable, setSceneUnavailable] = useState(false);
+  const [prefersReducedMotion, setPrefersReducedMotion] = useState(getPrefersReducedMotion);
+
+  const handleSceneError = useCallback((error) => {
+    console.error('The 3D portfolio scene failed to load:', error);
+    setSceneUnavailable(true);
+  }, []);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const handleMotionPreferenceChange = (event) => setPrefersReducedMotion(event.matches);
+
+    mediaQuery.addEventListener('change', handleMotionPreferenceChange);
+    return () => mediaQuery.removeEventListener('change', handleMotionPreferenceChange);
+  }, []);
+
+  useEffect(() => {
+    if (prefersReducedMotion && activeSpline) {
+      setIsAnimating(false);
+      setCurrentSection(`#${activeSpline}`);
+    }
+  }, [activeSpline, prefersReducedMotion, setCurrentSection]);
+
+  useEffect(() => {
+    let idleCallbackId;
+    let timeoutId;
+    const mountCanvas = () => setCanvasReady(true);
+
+    if (typeof window.requestIdleCallback === 'function') {
+      idleCallbackId = window.requestIdleCallback(mountCanvas, { timeout: 1500 });
+    } else {
+      timeoutId = window.setTimeout(mountCanvas, 250);
+    }
+
+    return () => {
+      if (idleCallbackId !== undefined && typeof window.cancelIdleCallback === 'function') {
+        window.cancelIdleCallback(idleCallbackId);
+      }
+      window.clearTimeout(timeoutId);
+    };
+  }, []);
 
   const onScreenClick = (target) => {
+    if (prefersReducedMotion) {
+      setCurrentSection(`#${target.name}`);
+      return;
+    }
+
     setActiveSpline(target.name);
     setIsAnimating(true);
   };
 
   return (
-    <section id="home" className="min-h-dvh w-full flex flex-col relative">
+    <section id="Home" className="min-h-dvh w-full flex flex-col relative">
       <div className="relative z-10 w-full mx-auto flex flex-col mt-20 c-space gap-3 pointer-events-none">
-        <p className="sm:text-3xl text-2xl font-medium text-white text-center font-generalsans">
+      <h1 tabIndex={-1} className="sm:text-3xl text-2xl font-medium text-white text-center font-generalsans">
           Hi, I am Ludovic <span className="waving-hand">👋</span>
-        </p>
+      </h1>
       </div>
       <div className="w-full h-full absolute inset-0 z-0">
-        <Canvas
-          className="w-full h-full"
-          dpr={isMobile ? 1 : [1, 1.5]}
-          frameloop={isAnimating ? 'always' : 'demand'}
-          gl={{ antialias: true, powerPreference: 'high-performance', alpha: true }}
-        >
-          <Suspense fallback={<CanvasLoader />}>
-            <HeroScene
-              sizes={sizes}
-              activeSpline={activeSpline}
-              setCurrentSection={setCurrentSection}
-              isMobile={isMobile}
-              onScreenClick={onScreenClick}
-              onAnimatingChange={setIsAnimating}
-            />
-          </Suspense>
-        </Canvas>
+        {sceneUnavailable ? (
+          <SceneFallback setCurrentSection={setCurrentSection} />
+        ) : !canvasReady ? (
+          <SceneLoading />
+        ) : (
+          <SceneErrorBoundary fallback={<SceneFallback setCurrentSection={setCurrentSection} />}>
+            <Suspense fallback={<SceneLoading />}>
+              <HeroCanvas
+                sizes={sizes}
+                activeSpline={activeSpline}
+                setCurrentSection={setCurrentSection}
+                isMobile={isMobile}
+                isAnimating={isAnimating}
+                prefersReducedMotion={prefersReducedMotion}
+                onScreenClick={onScreenClick}
+                onAnimatingChange={setIsAnimating}
+                onSceneError={handleSceneError}
+              />
+            </Suspense>
+          </SceneErrorBoundary>
+        )}
       </div>
     </section>
   );
