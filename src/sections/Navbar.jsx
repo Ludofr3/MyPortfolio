@@ -3,10 +3,14 @@ import { navLinks } from '../constants/index.js';
 import { baseUrl } from '../config';
 import PropTypes from 'prop-types';
 
+const navbarLinks = navLinks
+    .filter(({ href }) => href !== '#Contact')
+    .concat(navLinks.filter(({ href }) => href === '#Contact'));
+
 const NavItems = ({ setCurrentSection, onNavigate, isOpen }) => {
     return (
         <ul className="nav-ul">
-            {navLinks.map(({ id, href, name }) => (
+            {navbarLinks.map(({ id, href, name }) => (
                 <li key={id} className="nav-li">
                     <a href={href} className="nav-li_a"
                         tabIndex={isOpen === undefined ? undefined : isOpen ? 0 : -1}

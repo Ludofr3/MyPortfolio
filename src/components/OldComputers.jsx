@@ -1161,7 +1161,10 @@ export function OldComputers(props) {
             <meshBasicMaterial map={errorTexture} toneMapped={false} />
           </mesh>
         </group>
-        <group name="Screen_C001" position={[0.27, 1.529, -2.613]}>
+        <group
+          name="Screen_C001"
+          position={[0.27, 1.529, -2.613]}
+          {...hoverLink(navLinks[4])}>
           <mesh
             name="Cube009"
             castShadow
@@ -1174,6 +1177,7 @@ export function OldComputers(props) {
             castShadow
             receiveShadow
             geometry={nodes.Cube009_1.geometry}
+            ref={props.screenTargets.Projects}
             material={materials.Screen}
           >
             <meshBasicMaterial map={errorTexture} toneMapped={false} />

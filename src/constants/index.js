@@ -28,6 +28,13 @@ export const navLinks = [
         position: [3.11, 2.145, -0.18],
         rotation: [0, -0.793, 0],
     },
+    {
+        id: 5,
+        name: 'Projects',
+        href: '#Projects',
+        position: [0.27, 1.529, -2.613],
+        rotation: [0, 0, 0],
+    },
 ];
 
 //NOTE - Exemple
@@ -127,6 +134,32 @@ export const myProjects = [
                 path: `${baseUrl}assets/languages/rust.svg`,
             },
         ],
+    },
+];
+
+export const personalProjects = [
+    {
+        title: 'ImageLab',
+        desc: 'A C++ photo editor built as a hands-on project to learn Qt and OpenCV.',
+        href: 'https://github.com/Ludofr3/ImageLab',
+        mark: 'IL',
+        logoStyle: {
+            backgroundColor: '#2A2A16',
+            border: '0.2px solid #32361D',
+            boxShadow: '0px 0px 60px 0px #AAA2304D',
+        },
+        spotlight: `${baseUrl}assets/spotlight/spotlight1.png`,
+    },
+    {
+        title: 'Homelab',
+        desc: 'I built a homelab on an older machine running Proxmox VE with a P4000 graphics card. I now use this server to test different server setups and configurations, including image-processing workloads.',
+        mark: 'HL',
+        logoStyle: {
+            backgroundColor: '#13202F',
+            border: '0.2px solid #17293E',
+            boxShadow: '0px 0px 60px 0px #2F6DB54D',
+        },
+        spotlight: `${baseUrl}assets/spotlight/spotlight2.png`,
     },
 ];
 

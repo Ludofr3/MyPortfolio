@@ -10,9 +10,10 @@ const HOVER_COLOR = '#ff851b';
 function TextOverlayShowAll({ onScreenClick, hoveredId, onHover }) {
   return (
     <group>
-      <TextOverlay showText={4} onScreenClick={onScreenClick} hoveredId={hoveredId} onHover={onHover} />
+      <TextOverlay showText={5} onScreenClick={onScreenClick} hoveredId={hoveredId} onHover={onHover} />
       <TextOverlay showText={2} onScreenClick={onScreenClick} hoveredId={hoveredId} onHover={onHover} />
       <TextOverlay showText={3} onScreenClick={onScreenClick} hoveredId={hoveredId} onHover={onHover} />
+      <TextOverlay showText={4} onScreenClick={onScreenClick} hoveredId={hoveredId} onHover={onHover} />
     </group>
   );
 }

@@ -45,6 +45,7 @@ const HeroScene = ({
     Work: createRef(),
     About: createRef(),
     Contact: createRef(),
+    Projects: createRef(),
   }), []);
   const modelTransformKey = `${sizes.deskPosition.join(',')}:${sizes.deskScale}`;
 

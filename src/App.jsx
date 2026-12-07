@@ -10,6 +10,7 @@ const About = lazy(() => import("./sections/About.jsx"));
 const Projects = lazy(() => import("./sections/Projects.jsx"));
 const Contact = lazy(() => import("./sections/Contact.jsx"));
 const Experience = lazy(() => import("./sections/Experience.jsx"));
+const PersonalProjects = lazy(() => import("./sections/PersonalProjects.jsx"));
 
 const getSectionFromHash = () => {
   const hash = window.location.hash;
@@ -80,6 +81,7 @@ const App = () => {
         {currentSection === '#About' && <About setCurrentSection={navigateToSection} />}
         {currentSection === '#Work' && <Projects setCurrentSection={navigateToSection} />}
         {currentSection === '#Work' && <Experience />}
+        {currentSection === '#Projects' && <PersonalProjects />}
         {currentSection === '#Contact' && <Contact setCurrentSection={navigateToSection} isSmall={isSmall} isMobile={isMobile} isTablet={isTablet} />}
       </Suspense>
     </AppLayout>
